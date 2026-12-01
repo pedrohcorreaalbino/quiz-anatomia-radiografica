@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomia Radiográfica — Imaginologia I</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient refractive orbs behind Liquid Glass surfaces -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar glass-surface">
+      <div class="brand" id="brandHome" title="Voltar ao início">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <path d="M8 7.5h8M9.5 12h5M8.5 16.5h7M12 6v12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Anatomia Radiográfica</div>
+          <div class="brand-sub">Imaginologia I · Periapicais, Oclusais e Cefalométrica</div>
+        </div>
+      </div>
+
+      <nav class="nav-segmented" aria-label="Navegação principal">
+        <button class="nav-btn active" data-tab="home">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Novo Quiz</span>
+        </button>
+        <button class="nav-btn" data-tab="atlas">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Atlas de Revisão</span>
+        </button>
+      </nav>
+
+      <div class="stats-pill" id="globalStats">
+        <span class="stat-pair">Respondidas <strong id="statTotal">0</strong></span>
+        <span class="stat-sep"></span>
+        <span class="stat-pair">Precisão <strong id="statAcc">0%</strong></span>
+      </div>
+    </header>
+
+    <!-- HOME / SETUP VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <span class="hero-kicker">Preparatório de Imaginologia</span>
+        <h1>Anatomia Radiográfica</h1>
+        <p>
+          Identifique estruturas anatômicas diretamente nas radiografias periapicais, oclusais,
+          exercícios de aula e traçados cefalométricos da disciplina.
+        </p>
+      </div>
+
+      <div class="setup-grid">
+        <div class="panel glass-surface">
+          <div class="panel-title">
+            <span>Tema de Estudo</span>
+            <span class="pill-micro" id="totalBankBadge"></span>
+          </div>
+          <div class="cat-grid" id="categoryGrid"></div>
+        </div>
+
+        <div class="panel glass-surface">
+          <div class="panel-title">
+            <span>Configuração</span>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Modo de resposta</span>
+            <div class="mode-grid" id="modeGrid">
+              <button class="mode-btn selected" data-mode="choice">
+                <div class="mode-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div class="mode-copy">
+                  <strong>Assinalar (Múltipla Escolha)</strong>
+                  <span>4 alternativas da mesma região · atalhos 1–4</span>
+                </div>
+              </button>
+              <button class="mode-btn" data-mode="type">
+                <div class="mode-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+                </div>
+                <div class="mode-copy">
+                  <strong>Escrever (Dissertativo)</strong>
+                  <span>Digite a estrutura · aceita sinônimos e ignora acentos</span>
+                </div>
+              </button>
+              <button class="mode-btn" data-mode="mixed">
+                <div class="mode-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                </div>
+                <div class="mode-copy">
+                  <strong>Modo Misto</strong>
+                  <span>Alterna entre múltipla escolha e resposta escrita</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Quantidade de questões</span>
+            <div class="count-row" id="countRow">
+              <button class="count-btn" data-count="10">10</button>
+              <button class="count-btn selected" data-count="20">20</button>
+              <button class="count-btn" data-count="30">30</button>
+              <button class="count-btn" data-count="all">Todas</button>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="startQuizBtn">
+            <span>Iniciar Sessão</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <button class="btn-secondary btn-pill" id="exitQuizBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Sair</span>
+          </button>
+          <span class="badge accent" id="quizProgressText">Questão 1 / 20</span>
+          <span class="badge" id="quizScoreText">Acertos: 0</span>
+          <span class="badge streak hidden" id="quizStreakBadge"></span>
+        </div>
+        <span class="badge" id="quizModeBadge">Múltipla Escolha</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Left: Negatoscopio -->
+        <div class="viewer-card glass-surface">
+          <div class="viewer-toolbar">
+            <span class="exam-tag" id="examTag">Radiografia Periapical</span>
+            <div class="viewer-controls">
+              <button class="tool-btn" id="btnContrast" title="Aumentar contraste">Contraste</button>
+              <button class="tool-btn" id="btnBright" title="Aumentar brilho">Brilho</button>
+              <button class="tool-btn" id="btnInvert" title="Inverter tons">Inverter</button>
+              <button class="tool-btn" id="btnResetImg" title="Restaurar imagem">Reset</button>
+            </div>
+          </div>
+          <div class="viewer-stage" id="viewerStage" title="Clique para ampliar a imagem">
+            <img id="questionImg" src="" alt="Imagem radiográfica" />
+          </div>
+          <div class="viewer-hint">
+            <span class="hint-inline">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              Clique na imagem para ampliar
+            </span>
+            <button class="tool-btn hidden" id="btnToggleRevealImg"></button>
+          </div>
+        </div>
+
+        <!-- Right: Question & Answer -->
+        <div class="question-card glass-surface">
+          <div class="question-prompt" id="questionPrompt"></div>
+
+          <!-- Multiple Choice Container -->
+          <div class="choices-list" id="choicesContainer"></div>
+
+          <!-- Type Answer Container -->
+          <form class="type-form hidden" id="typeForm" autocomplete="off">
+            <input
+              type="text"
+              id="typeInput"
+              class="type-input"
+              placeholder="Digite o nome da estrutura anatômica..."
+            />
+            <div class="hint-box hidden" id="hintBox"></div>
+            <div class="type-actions">
+              <button type="submit" class="btn-primary" id="submitTypeBtn">Verificar</button>
+              <button type="button" class="btn-secondary" id="hintBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                <span>Dica</span>
+              </button>
+              <button type="button" class="btn-secondary" id="skipBtn">Revelar</button>
+            </div>
+          </form>
+
+          <!-- Feedback Box -->
+          <div class="feedback-box hidden" id="feedbackBox">
+            <div class="feedback-header">
+              <span class="feedback-status" id="feedbackStatus"></span>
+            </div>
+            <div class="feedback-answer" id="feedbackAnswer"></div>
+            <p class="feedback-exp" id="feedbackExp"></p>
+            <div class="feedback-actions">
+              <button class="btn-primary" id="nextQuestionBtn">Próxima Questão (Enter)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="view">
+      <div class="results-hero glass-surface">
+        <div class="score-ring" id="resPercent">0%</div>
+        <h2 id="resMessage">Sessão concluída</h2>
+        <div class="results-stats">
+          <div class="stat-item">
+            <strong id="resCorrect">0</strong>
+            <span>Acertos</span>
+          </div>
+          <div class="stat-item">
+            <strong id="resWrong">0</strong>
+            <span>Erros</span>
+          </div>
+          <div class="stat-item">
+            <strong id="resStreak">0</strong>
+            <span>Maior sequência</span>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button class="btn-primary hidden" id="retryWrongBtn"></button>
+          <button class="btn-primary" id="restartSameBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Jogar Novamente</span>
+          </button>
+          <button class="btn-secondary" id="backHomeBtn">Escolher outro tema</button>
+        </div>
+      </div>
+
+      <h3 class="section-subtitle">Revisão da Sessão</h3>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+    <!-- ATLAS / FLASHCARDS VIEW -->
+    <section id="view-atlas" class="view">
+      <div class="atlas-controls glass-surface">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="text"
+            id="atlasSearch"
+            class="atlas-search"
+            placeholder="Buscar estrutura (ex: Seio Maxilar, Sela Túrcica, Forame...)"
+          />
+        </div>
+        <select id="atlasCategory" class="atlas-select"></select>
+        <button class="btn-secondary" id="toggleBlurBtn"></button>
+      </div>
+      <div class="atlas-grid" id="atlasGrid"></div>
+    </section>
+  </div>
+
+  <!-- Zoom Lightbox Modal -->
+  <div class="modal" id="zoomModal">
+    <div class="modal-content glass-surface">
+      <button class="modal-close" id="closeModalBtn" aria-label="Fechar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="zoomImg" src="" alt="Radiografia ampliada" />
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
