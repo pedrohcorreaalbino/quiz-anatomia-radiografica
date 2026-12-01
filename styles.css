@@ -1297,6 +1297,331 @@ body {
   transform: scale(1.08);
 }
 
+.mobile-filter-toggle {
+  display: none;
+}
+
+.stage-zoom-pill {
+  display: none;
+}
+
 .hidden {
   display: none !important;
+}
+
+/* ==================== MOBILE OPTIMIZATION (iPhone / Smartphone) ==================== */
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 12px 12px 28px;
+  }
+
+  /* Modo Foco durante o Quiz: oculta o header global para caber imagem + alternativas na 1ª tela */
+  body.in-quiz .topbar {
+    display: none;
+  }
+
+  /* Header mais enxuto nas telas Início e Atlas */
+  .topbar {
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .nav-segmented {
+    width: 100%;
+  }
+
+  .nav-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+
+  .stats-pill {
+    width: 100%;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+
+  /* Home mais compacta */
+  .hero {
+    margin: 2px auto 16px;
+  }
+
+  .hero p {
+    font-size: 0.86rem;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .cat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cat-card {
+    padding: 10px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .cat-icon-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .cat-name {
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .cat-count {
+    font-size: 0.69rem;
+  }
+
+  /* Quiz: barra superior em uma única linha fina */
+  .quiz-header {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .quiz-meta {
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quiz-meta::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quiz-header .btn-secondary {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #quizModeBadge {
+    display: none;
+  }
+
+  .progress-track {
+    height: 4px;
+    margin-bottom: 10px;
+  }
+
+  .quiz-layout {
+    gap: 10px;
+  }
+
+  /* Viewer proporcional para caber imagem + alternativas juntos na tela */
+  .viewer-card {
+    border-radius: 18px;
+  }
+
+  .viewer-toolbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .exam-tag {
+    font-size: 0.73rem;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-filter-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .viewer-controls {
+    display: none;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    justify-content: space-between;
+  }
+
+  .viewer-controls.open {
+    display: flex;
+  }
+
+  .viewer-controls .tool-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 6px;
+    font-size: 0.72rem;
+  }
+
+  .viewer-stage {
+    min-height: 0;
+    height: clamp(195px, 34dvh, 275px);
+    max-height: 36dvh;
+    padding: 8px;
+  }
+
+  .viewer-stage img {
+    max-height: 100%;
+    max-width: 100%;
+  }
+
+  .stage-zoom-pill {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e2e8f0;
+    pointer-events: none;
+  }
+
+  /* Esconde barra de dica inferior no celular, exceto quando há botão de destaque/referência */
+  .viewer-hint {
+    display: none;
+  }
+
+  .viewer-hint.has-reveal {
+    display: flex;
+    padding: 7px 12px;
+    justify-content: center;
+  }
+
+  .viewer-hint.has-reveal .hint-inline {
+    display: none;
+  }
+
+  /* Card de pergunta e alternativas compacto — cabe sem rolar! */
+  .question-card {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .question-prompt {
+    font-size: 0.94rem;
+    margin-bottom: 11px;
+    line-height: 1.32;
+  }
+
+  .choices-list {
+    gap: 7px;
+  }
+
+  .choice-btn {
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 13px;
+    font-size: 0.87rem;
+  }
+
+  .choice-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 0.74rem;
+  }
+
+  /* 16px evita o zoom automático do Safari no iPhone ao tocar no campo */
+  .type-input {
+    font-size: 16px;
+    padding: 11px 14px;
+    border-radius: 13px;
+  }
+
+  .type-form {
+    gap: 9px;
+  }
+
+  .type-actions {
+    gap: 6px;
+  }
+
+  .type-actions .btn-primary,
+  .type-actions .btn-secondary {
+    padding: 10px 13px;
+    font-size: 0.85rem;
+  }
+
+  .feedback-box {
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .feedback-answer {
+    font-size: 0.98rem;
+  }
+
+  .feedback-exp {
+    font-size: 0.81rem;
+    margin-bottom: 11px;
+    line-height: 1.45;
+  }
+
+  .feedback-actions .btn-primary {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+
+  /* Resultados e Atlas no mobile */
+  .results-hero {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+
+  .stat-item {
+    padding: 10px 14px;
+    min-width: 92px;
+  }
+
+  .review-list {
+    grid-template-columns: 1fr;
+  }
+
+  .atlas-controls {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .atlas-select,
+  #toggleBlurBtn {
+    flex: 1;
+  }
 }

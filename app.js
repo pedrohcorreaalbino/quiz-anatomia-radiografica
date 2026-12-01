@@ -143,10 +143,12 @@ function buildOptions(question) {
 function showView(viewId) {
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById(`view-${viewId}`).classList.add("active");
+  document.body.classList.toggle("in-quiz", viewId === "quiz");
 
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === viewId);
   });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function renderHome() {
@@ -253,7 +255,13 @@ function renderQuestion() {
 
   const toggleRevealBtn = document.getElementById("btnToggleRevealImg");
   toggleRevealBtn.classList.add("hidden");
+  document.getElementById("viewerHintBar").classList.remove("has-reveal");
   setToggleRevealBtnLabel(q, false);
+
+  // Recolher barra de filtros no mobile ao trocar de questão
+  document.getElementById("viewerControls").classList.remove("open");
+  document.getElementById("btnToggleFilters").classList.remove("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 
   document.getElementById("questionPrompt").textContent = q.prompt;
 
@@ -289,7 +297,9 @@ function renderQuestion() {
     document.getElementById("submitTypeBtn").disabled = false;
     document.getElementById("hintBtn").disabled = false;
     document.getElementById("skipBtn").disabled = false;
-    setTimeout(() => input.focus(), 50);
+    if (window.innerWidth > 768) {
+      setTimeout(() => input.focus(), 50);
+    }
   }
 }
 
@@ -387,6 +397,14 @@ function finishQuestion(isCorrect, userAnswer) {
 
   if (q.revealImage) {
     document.getElementById("btnToggleRevealImg").classList.remove("hidden");
+    document.getElementById("viewerHintBar").classList.add("has-reveal");
+  }
+
+  // No celular, garantir que o feedback e o botão de avançar fiquem visíveis
+  if (window.innerWidth <= 768) {
+    setTimeout(() => {
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 60);
   }
 }
 
@@ -563,6 +581,13 @@ document.addEventListener("DOMContentLoaded", () => {
     applyImageFilters();
   });
   document.getElementById("btnResetImg").addEventListener("click", resetImageFilters);
+
+  document.getElementById("btnToggleFilters").addEventListener("click", () => {
+    const controls = document.getElementById("viewerControls");
+    const btn = document.getElementById("btnToggleFilters");
+    const isOpen = controls.classList.toggle("open");
+    btn.classList.toggle("active", isOpen);
+  });
 
   document.getElementById("viewerStage").addEventListener("click", () => {
     openZoom(document.getElementById("questionImg").src);
